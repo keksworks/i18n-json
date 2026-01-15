@@ -2,7 +2,6 @@
   "name": "@codeborne/i18n-json",
   "version": "0.3.7",
   "description": "Simple framework-neutral json-based translations with no dependencies",
-  "type": "module",
   "files": ["build/src", "build/bin"],
   "types": "build/src/index.d.ts",
   "exports": {

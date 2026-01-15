@@ -1,14 +1,28 @@
 import {_, detectLang, ensureSupportedLang, init, rememberLang} from '../src/i18n.js'
 import {expect} from 'chai'
 import {describe} from 'mocha'
-import langs from '../sample/langs.json' assert {type: 'json'}
-import en from '../sample/en.json' assert {type: 'json'}
+import langs from '../sample/langs.json'
+import en from '../sample/en.json'
 
 describe('i18n', () => {
   before(async () => {
-    global.location = {host: 'hostname'} as Location
-    global.document = {cookie: '', documentElement: {setAttribute: (name, value) => {}}} as Document
-    global.navigator = {language: 'en-GB'} as Navigator
+    Object.defineProperty(global, 'location', {
+      value: { host: 'hostname' },
+      configurable: true
+    });
+
+    Object.defineProperty(global, 'document', {
+      value: {
+        cookie: '',
+        documentElement: { setAttribute: () => {} }
+      },
+      configurable: true
+    });
+
+    Object.defineProperty(global, 'navigator', {
+      value: { language: 'en-GB' },
+      configurable: true
+    });
     await init({langs, dicts: {en}})
   })
 
