@@ -43,13 +43,23 @@ describe('i18n', () => {
 
   it('translate strings with plurals', () => {
     const dict = {
-      key: 'Testing {count|zero:nothing|one:a single translation|other:# translations!}',
+      key: 'Testing {count|zero:# a translation of zero|one:# a translation of one|two:# a translation of two|few:# a translation of few|other:# a translation of other}',
       key2: 'Testing {count|zero:nothing|one:a single translation|other:# translations but don\'t \#change this!}',
       keyNoZero: 'Testing {count|one:# translation|other:# translations}'
     }
-    expect(_('key', {count: 0}, dict)).to.equal("Testing nothing")
-    expect(_('key', {count: 1}, dict)).to.equal("Testing a single translation")
-    expect(_('key', {count: 5}, dict)).to.equal("Testing 5 translations!")
+    expect(_('key', {count: 0}, dict)).to.equal("Testing 0 a translation of zero")
+    expect(_('key', {count: 1}, dict)).to.equal("Testing 1 a translation of one")
+    expect(_('key', {count: 21}, dict)).to.equal("Testing 21 a translation of one")
+    expect(_('key', {count: 2}, dict)).to.equal("Testing 2 a translation of two")
+    expect(_('key', {count: 22}, dict)).to.equal("Testing 22 a translation of two")
+    expect(_('key', {count: 3}, dict)).to.equal("Testing 3 a translation of few")
+    expect(_('key', {count: 23}, dict)).to.equal("Testing 23 a translation of few")
+    expect(_('key', {count: 4}, dict)).to.equal("Testing 4 a translation of other")
+    expect(_('key', {count: 11}, dict)).to.equal("Testing 11 a translation of other")
+    expect(_('key', {count: 12}, dict)).to.equal("Testing 12 a translation of other")
+    expect(_('key', {count: 13}, dict)).to.equal("Testing 13 a translation of other")
+    expect(_('key', {count: 24}, dict)).to.equal("Testing 24 a translation of other")
+    expect(_('key', {count: 'abc'}, dict)).to.equal("Testing abc a translation of other")
     expect(_('key2', {count: 12}, dict)).to.equal("Testing 12 translations but don't #change this!")
     expect(_('keyNoZero', {count: 0}, dict)).to.equal("Testing 0 translations")
   })
