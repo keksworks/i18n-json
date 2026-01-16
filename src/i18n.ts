@@ -105,7 +105,12 @@ export function replacePlaceholder(text: string, values: Values) {
   const field = pluralTokens[0]
   if (pluralTokens.length == 1) return values[field] ?? field
 
-  const key = new Intl.PluralRules(lang).select(values[field])
+  let options: Intl.PluralRulesOptions | undefined
+  if (pluralTokens[1] === 'ordinal') {
+    options = {type: 'ordinal'}
+    pluralTokens.splice(1,1)
+  }
+  const key = new Intl.PluralRules(lang, options).select(values[field])
   const zeroKey = values[field] === 0 ? 'zero' : ''
 
   for (let i = 1; i < pluralTokens.length; i++) {

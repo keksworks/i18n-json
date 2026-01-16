@@ -54,6 +54,17 @@ describe('i18n', () => {
     expect(_('keyNoZero', {count: 0}, dict)).to.equal("Testing 0 translations")
   })
 
+  it('translate strings with plurals using ordinal pluralization rules', () => {
+    const dict = {
+      key: 'Expected {count|ordinal|zero:category zero|one:category one|two:category two|few:category few|other:category other}',
+    }
+    expect(_('key', {count: 0}, dict)).to.equal("Expected category zero")
+    expect(_('key', {count: 1}, dict)).to.equal("Expected category one")
+    expect(_('key', {count: 2}, dict)).to.equal("Expected category two")
+    expect(_('key', {count: 3}, dict)).to.equal("Expected category few")
+    expect(_('key', {count: 4}, dict)).to.equal("Expected category other")
+  })
+
   it('translate template with plurals and regular substitution', () => {
     const dict = {key: 'Tere {username}! You have {n|one:# message|other:# messages} since {date}'}
     expect(_('key', {n: 5, date: 'yesterday', username: 'Piret'}, dict))

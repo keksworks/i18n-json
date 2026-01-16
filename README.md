@@ -33,6 +33,8 @@ Pluralized strings are also supported: `_('trees', {count: 1})`, which for Engli
 `"trees": "You have {count|one:# tree|other:# trees}"` and Russian would be:
 `"trees": "У вас есть {count|one:одно дерево|few:# дерева|many:# деревьев}"`.
 Plurality keys are provided by browser's `Intl.PluralRules` for the language.
+Switch to ordinal pluralization rules by adding `|ordinal` after value key, like this:
+`"position": "You finished {count|ordinal|one:#st|two:#nd|few:#rd|other:#th}"`
 
 See tests for more examples.
 
