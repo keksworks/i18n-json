@@ -1,14 +1,28 @@
 import {_, detectLang, ensureSupportedLang, init, rememberLang} from '../src/i18n.js'
 import {expect} from 'chai'
 import {describe} from 'mocha'
-import langs from '../sample/langs.json' assert {type: 'json'}
-import en from '../sample/en.json' assert {type: 'json'}
+import langs from '../sample/langs.json'
+import en from '../sample/en.json'
 
 describe('i18n', () => {
   before(async () => {
-    global.location = {host: 'hostname'} as Location
-    global.document = {cookie: '', documentElement: {setAttribute: (name, value) => {}}} as Document
-    global.navigator = {language: 'en-GB'} as Navigator
+    Object.defineProperty(global, 'location', {
+      value: { host: 'hostname' },
+      configurable: true
+    });
+
+    Object.defineProperty(global, 'document', {
+      value: {
+        cookie: '',
+        documentElement: { setAttribute: () => {} }
+      },
+      configurable: true
+    });
+
+    Object.defineProperty(global, 'navigator', {
+      value: { language: 'en-GB' },
+      configurable: true
+    });
     await init({langs, dicts: {en}})
   })
 
@@ -38,6 +52,17 @@ describe('i18n', () => {
     expect(_('key', {count: 5}, dict)).to.equal("Testing 5 translations!")
     expect(_('key2', {count: 12}, dict)).to.equal("Testing 12 translations but don't #change this!")
     expect(_('keyNoZero', {count: 0}, dict)).to.equal("Testing 0 translations")
+  })
+
+  it('translate strings with plurals using ordinal pluralization rules', () => {
+    const dict = {
+      key: 'Expected {count|ordinal|zero:category zero|one:category one|two:category two|few:category few|other:category other}',
+    }
+    expect(_('key', {count: 0}, dict)).to.equal("Expected category zero")
+    expect(_('key', {count: 1}, dict)).to.equal("Expected category one")
+    expect(_('key', {count: 2}, dict)).to.equal("Expected category two")
+    expect(_('key', {count: 3}, dict)).to.equal("Expected category few")
+    expect(_('key', {count: 4}, dict)).to.equal("Expected category other")
   })
 
   it('translate template with plurals and regular substitution', () => {
